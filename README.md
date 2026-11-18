@@ -1,0 +1,33 @@
+# Ukelele Oefenkamer 1.3
+
+Practise ukulele chords, strumming patterns and melodies. Works offline (Windows, Android and in any browser); the chords and the plucked nylon sound are synthesized with the Web Audio API.
+
+![Ukelele Oefenkamer](logo.png)
+
+## What it does
+
+- **Chords:** a chord diagram with finger numbers and a tip per chord, grouped in four steps from one-finger chords to barre chords.
+- **Strumming:** swipe across the strings, tap one string, or use ↓ / ↑. An automatic rhythm (down only, down-up, campfire, island, reggae) plays your chord sequence at 50–140 bpm.
+- **Practice sequences** such as C – Am – F – G7, plus simplified reggae progressions.
+- **Melodies from [Song Library](https://github.com/rpg86x/song-library):** pick a song in the *Play a melody* card and press ▶ Listen or 🎯 Practice. A fretboard (strings as rows, frets 0–12 as columns) shows the fret to pluck in **red** and the next one with a red outline; mistakes are counted. All 143 songs fit the ukulele.
+- Dutch and English.
+
+## Install
+
+**Windows:** download this repository and double-click `launch.vbs`. Keep `songs.js` next to `index.html`.
+
+**Android:** install `Ukelele-Oefenkamer-1.3.apk` from the [latest release](https://github.com/rpg86x/ukulele-oefenkamer/releases/latest). Song Library opens songs in it directly (`index.html?song=<id>&mode=practice|listen`, or the intent extras `song` and `mode` on Android).
+
+To build the Android app yourself: run `android/build.ps1` (Android SDK and Android Studio's JDK; no Gradle). It copies the newest `songs.js` from a `song-library` folder next to this one.
+
+## What's new in 1.3
+
+- Melody practice with Song Library songs on a fretboard, Windows launcher, app icon and Android app.
+
+## Support
+
+This app is free. Enjoying it? [Buy me a coffee ☕](https://urbantechmonk.gumroad.com/coffee).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
