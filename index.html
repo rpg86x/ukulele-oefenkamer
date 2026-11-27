@@ -178,7 +178,7 @@ body{touch-action:manipulation}
 <body>
 <div class="wrap">
   <header>
-    <h1><span id="t1"></span> <span id="t2" class="acc"></span><small>1.3</small></h1>
+    <h1><span id="t1"></span> <span id="t2" class="acc"></span><small>1.4</small></h1>
     <div class="hd">
       <p data-t="keys"></p>
       <div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="en">EN</button></div>
@@ -320,11 +320,12 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 
 /* ---------- geluid ---------- */
 var ctx=null,master=null,bufs={},voices=[null,null,null,null];
+var ANDROID=/Android/i.test(navigator.userAgent),LEAD=ANDROID?0.02:0; /* 1.4: Android WebView haperde (buffer-underruns): grotere buffer, noten 20 ms vooruit */
 function audio(){
   if(!ctx){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;
-      ctx=new AC();
+      ctx=ANDROID?new AC({latencyHint:'playback'}):new AC();
       master=ctx.createGain();master.gain.value=0.9;
       var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;
       var body=ctx.createBiquadFilter();body.type="peaking";body.frequency.value=380;body.Q.value=1;body.gain.value=4;
@@ -354,7 +355,7 @@ function getBuf(midi){
 }
 function pluck(s,t,vel,frets){
   if(!audio())return;
-  var now=ctx.currentTime;if(t==null||t<now)t=now;
+  var now=ctx.currentTime;if(t==null||t<now+LEAD)t=now+LEAD;
   var o=getBuf(OPEN[s]+frets[s]);
   var src=ctx.createBufferSource();src.buffer=o.b;src.playbackRate.value=o.rate;
   var g=ctx.createGain();g.gain.value=0.5*vel;
@@ -368,7 +369,7 @@ function pluck(s,t,vel,frets){
 function strum(dir,when,frets){
   if(!audio())return;
   frets=frets||CH[S.chord].f;
-  var t0=(when==null)?ctx.currentTime:when;
+  var t0=(when==null)?ctx.currentTime+LEAD:when;
   var order=dir>0?[0,1,2,3]:[3,2,1,0];
   for(var i=0;i<4;i++)pluck(order[i],t0+i*0.024,dir>0?1:0.72,frets);
   var btn=dir>0?$("btnDown"):$("btnUp");
@@ -400,7 +401,7 @@ function buildPad(){
     var hit=[];
     for(var s=0;s<4;s++){if((y[s]>a&&y[s]<=b)||(y[s]<a&&y[s]>=b))hit.push(s);}
     if(b<a)hit.reverse();
-    for(var i=0;i<hit.length;i++)pluck(hit[i],ctx?ctx.currentTime+i*0.012:null,b>a?1:0.75,CH[S.chord].f);
+    for(var i=0;i<hit.length;i++)pluck(hit[i],ctx?ctx.currentTime+LEAD+i*0.012:null,b>a?1:0.75,CH[S.chord].f);
     lastY=b;
   });
   function end(){lastY=null;}

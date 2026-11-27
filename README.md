@@ -1,4 +1,4 @@
-# Ukelele Oefenkamer 1.3
+# Ukelele Oefenkamer 1.4
 
 Practise ukulele chords, strumming patterns and melodies. Works offline (Windows, Android and in any browser); the chords and the plucked nylon sound are synthesized with the Web Audio API.
 
@@ -31,6 +31,10 @@ To build the Android app yourself: run `android/build.ps1` (Android SDK and Andr
 ## What's new in 1.3
 
 - Melody practice with Song Library songs on a fretboard, Windows launcher, app icon and Android app.
+
+## What's new in 1.4
+
+- **Clean sound on Android:** some Android phones crackled because the WebView ran out of audio buffer. On Android the app now uses a larger audio buffer and schedules notes 20 ms ahead. Desktop is unchanged.
 
 ## Support
 
