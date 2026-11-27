@@ -4,6 +4,14 @@ Practise ukulele chords, strumming patterns and melodies. Works offline (Windows
 
 ![Ukelele Oefenkamer](logo.png)
 
+## Phone or tablet?
+
+One app for phones and tablets: the same APK installs on both and adapts to the screen by itself.
+
+- **Phone:** the ukulele and strum buttons are at the top; scroll down for the fretboard, chord diagrams and practice sequences.
+- **Tablet:** in landscape everything fits on one screen.
+
+
 ## What it does
 
 - **Chords:** a chord diagram with finger numbers and a tip per chord, grouped in four steps from one-finger chords to barre chords.
