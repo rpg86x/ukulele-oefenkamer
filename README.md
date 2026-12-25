@@ -1,6 +1,6 @@
 # Ukelele Oefenkamer 1.4
 
-Practise ukulele chords, strumming patterns and melodies. Works offline (Windows, Android and in any browser); the chords and the plucked nylon sound are synthesized with the Web Audio API.
+Practise ukulele chords, strumming patterns and melodies. Works offline (macOS, Windows, Android and in any browser); the chords and the plucked nylon sound are synthesized with the Web Audio API.
 
 ![Ukelele Oefenkamer](logo.png)
 
@@ -21,6 +21,14 @@ One app for phones and tablets: the same APK installs on both and adapts to the 
 - Dutch and English.
 
 ## Install
+
+[Download Ukelele Oefenkamer 1.4 for Mac](https://github.com/rpg86x/ukulele-oefenkamer/raw/refs/heads/macos/Ukelele-Oefenkamer-1.4-macOS.zip) · Apple silicon and Intel · macOS 13 or later
+
+Unzip the download, drag Ukelele Oefenkamer.app into Applications and open it. Use the Play menu for practice and listening. Swipe across the strings or use the up and down arrows to strum. Escape stops playback.
+
+The app is ad hoc signed and has not been notarized by Apple. macOS may block the downloaded app.
+
+To build locally with the Xcode Command Line Tools installed, run `bash macos/build.sh` from the repository root. Run `"build/Ukelele Oefenkamer.app/Contents/MacOS/UkeleleOefenkamer" --test` for muted tests of all four strings, 52 fretboard buttons, strumming and melody controls.
 
 **Windows:** download this repository and double-click `launch.vbs`. Keep `songs.js` next to `index.html`.
 
