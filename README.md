@@ -1,5 +1,7 @@
 # Ukelele Oefenkamer 1.4
 
+[Download Android APK 1.4](android/downloads/Ukelele-Oefenkamer-1.4.apk?raw=true) · [Android source and build script](android/) · [SHA-256](android/downloads/SHA256SUMS)
+
 Practise ukulele chords, strumming patterns and melodies. Works offline (Windows, Android and in any browser); the chords and the plucked nylon sound are synthesized with the Web Audio API.
 
 ![Ukelele Oefenkamer](logo.png)
@@ -24,7 +26,7 @@ One app for phones and tablets: the same APK installs on both and adapts to the 
 
 **Windows:** download this repository and double-click `launch.vbs`. Keep `songs.js` next to `index.html`.
 
-**Android:** install `Ukelele-Oefenkamer-1.3.apk` from the [latest release](https://github.com/rpg86x/ukulele-oefenkamer/releases/latest). Song Library opens songs in it directly (`index.html?song=<id>&mode=practice|listen`, or the intent extras `song` and `mode` on Android).
+**Android:** install [Ukelele-Oefenkamer-1.4.apk](android/downloads/Ukelele-Oefenkamer-1.4.apk?raw=true), also available in the [latest release](https://github.com/rpg86x/ukulele-oefenkamer/releases/latest). Song Library opens songs in it directly (`index.html?song=<id>&mode=practice|listen`, or the intent extras `song` and `mode` on Android).
 
 To build the Android app yourself: run `android/build.ps1` (Android SDK and Android Studio's JDK; no Gradle). It copies the newest `songs.js` from a `song-library` folder next to this one.
 
